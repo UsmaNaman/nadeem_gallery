@@ -12,14 +12,14 @@ Article.destroy_all
 
 puts "creating articles"
 
-file1 = URI.open("https://res.cloudinary.com/dflmik2ut/image/upload/v1676647044/GROUP_1_d68zyy.jpg")
+file1 = URI.open(ENV.fetch("SEED_IMAGE_1_URL", "https://picsum.photos/seed/gallery1/800/600"))
 article1 = Article.new(title: "The Gang", body: "Back in the Shadow Industry")
-article1.photos.attach(io: file1, filename: "nes.jpg", content_type: "image/jpg")
+article1.photos.attach(io: file1, filename: "article1.jpg", content_type: "image/jpg")
 article1.save
 
-file2 = URI.open("https://res.cloudinary.com/dflmik2ut/image/upload/v1676647041/USMAN_3_h06dnt.jpg")
+file2 = URI.open(ENV.fetch("SEED_IMAGE_2_URL", "https://picsum.photos/seed/gallery2/800/600"))
 article2 = Article.new(title: "Cha Boy", body: "Cha Boy on the Stairwell")
-article2.photos.attach(io: file2, filename: "nes.jpg", content_type: "image/jpg")
+article2.photos.attach(io: file2, filename: "article2.jpg", content_type: "image/jpg")
 article2.save
 
 puts "DONE"
